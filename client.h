@@ -1,0 +1,65 @@
+#ifndef CLIENT_H
+#define CLIENT_H
+
+#include <iostream>
+#include <QString>
+#include <QSqlQuery>
+#include <QSqlQueryModel>
+
+using namespace std;
+/*
+class date
+{
+public:
+    date();
+    date(int,int,int);
+    int jj;
+    int mm;
+    int aa;
+};
+*/
+
+class client
+{
+
+public:
+  client();
+  client(QString,QString,QString,QString,QString,QString,QString);
+  QString getcin();
+  QString getnom();
+  QString getprenom();
+  QString getadresse();
+  QString getadresse_mail();
+  QString getnum_tel();
+  QString getdate_inscrit();
+
+
+  void setcin(QString);
+  void setnom(QString);
+  void setprenom(QString);
+  void setadresse(QString);
+  void setadresse_mail(QString);
+  void setnum_tel(QString);
+  void setdate_inscrit(QString);
+  bool ajouter();
+  QSqlQueryModel* afficher();
+  bool supprimer(QString);
+
+  //QSqlQueryModel* rech(QString);
+
+  bool rech(QString);
+  bool modifer(QString,QString,QString,QString,QString,QString);
+
+
+private:
+  QString CIN;
+  QString nom,prenom,adresse,adresse_mail;
+  QString num_tel;
+
+  QString date_inscrit;
+
+
+
+};
+
+#endif // CLIENT_H

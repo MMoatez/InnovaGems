@@ -1,0 +1,196 @@
+#include "client.h"
+#include <QSqlQuery>
+#include <QString>
+#include <QSqlQueryModel>
+#include <QObject>
+
+#include <QSqlRecord>
+#include <QDebug>
+
+client::client()
+{
+    CIN="";
+    nom="";
+    prenom="";
+    adresse="";
+    adresse_mail="";
+    num_tel="";
+    date_inscrit="";
+
+
+}
+
+
+client::client(QString CIN,QString nom,QString prenom,QString adresse,QString adresse_mail,QString num_tel,QString date_inscrit)
+{
+    this->CIN=CIN;
+    this->nom=nom;
+    this->prenom=prenom;
+    this->adresse=adresse;
+    this->adresse_mail=adresse_mail;
+    this->num_tel=num_tel;
+    this->date_inscrit=date_inscrit;
+
+}
+
+
+QString client::getcin(){return CIN;}
+QString client::getnom(){return  nom;}
+QString client::getprenom(){return prenom;}
+QString client::getadresse(){return adresse;}
+QString client::getadresse_mail(){return adresse_mail;};
+QString client::getnum_tel(){return num_tel;}
+QString client::getdate_inscrit(){return  date_inscrit;}
+
+
+void client::setcin(QString CIN){this->CIN=CIN;}
+void client::setnom(QString nom){this->nom=nom;}
+void client::setprenom(QString prenom){this->prenom=prenom;}
+void client::setadresse(QString adresse){this->adresse=adresse;}
+void client::setadresse_mail(QString adresse_mail){this->adresse_mail=adresse_mail;}
+void client::setnum_tel(QString num_tel){this->num_tel=num_tel;}
+void client::setdate_inscrit(QString date_inscrit){this->date_inscrit=date_inscrit;}
+
+
+bool client::ajouter()
+{
+    //bool test=true;
+
+    QSqlQuery query;
+
+//    client c(CIN,nom,prenom,adresse,adresse_mail,num_tel,date_inscrit);
+
+
+          query.prepare("INSERT INTO CLIENT (CIN,nom,prenom,adresse,adresse_mail,num_tel) "
+                        "VALUES (:CIN,:nom,:prenom,:adresse,:adresse_mail,:num_tel)");
+
+         query.bindValue(":CIN",CIN);
+          query.bindValue(":nom",nom);
+          query.bindValue(":prenom",prenom);
+          query.bindValue(":adresse",adresse);
+          query.bindValue(":adresse_mail",adresse_mail);
+
+          query.bindValue(":num_tel", num_tel);
+         // query.bindValue(":date_inscrit", date_inscrit);
+
+
+     return query.exec();
+}
+
+
+
+bool client::supprimer(QString CIN)
+{
+
+
+    QSqlQuery query;
+       //QString cin_string=QString::number(CIN);
+
+       query.prepare("Delete from CLIENT where CIN= :CIN");
+        query.bindValue(":CIN", CIN);
+       return query.exec();
+
+
+
+}
+QSqlQueryModel* client::afficher()
+{
+    QSqlQueryModel* model=new QSqlQueryModel();
+
+
+    model->setQuery("SELECT * FROM CLIENT ");
+    model->setHeaderData(0, Qt::Horizontal, QObject::tr("CIN"));
+    model->setHeaderData(1, Qt::Horizontal, QObject::tr("NOM"));
+    model->setHeaderData(2, Qt::Horizontal, QObject::tr("PRENOM"));
+    model->setHeaderData(3, Qt::Horizontal, QObject::tr("ADRESSE"));
+    model->setHeaderData(4, Qt::Horizontal, QObject::tr("ADRESSE_MAIL"));
+    model->setHeaderData(5, Qt::Horizontal, QObject::tr("NUM_TEL"));
+    model->setHeaderData(6, Qt::Horizontal, QObject::tr("DATE_INSCRIT"));
+   model->setHeaderData(7, Qt::Horizontal, QObject::tr("ID_EMPLOYER"));
+
+
+
+    return model;
+}
+
+
+bool client::rech(QString CIN)
+{
+/*
+       QSqlQuery c("select * from CLIENT where  CIN =:CIN" );
+          QSqlRecord rec = c.record();
+
+          qDebug() << "Number of columns: " << rec.count();
+
+          int nameCol = rec.indexOf("CIN"); // index of the field "name"
+          while (c.next())
+          {
+
+              qDebug() << c.value(nameCol).toString();
+              QString a= c.value(nameCol).toString();
+              if(a!="")
+              {
+
+                    return true;
+
+    }
+    }
+            return false;
+            */
+
+    QSqlQuery query;
+    query.prepare("SELECT * FROM CLIENT WHERE CIN = :CIN");
+    query.bindValue(":CIN", CIN);
+
+    if (query.exec() && query.next()) {
+        int count = query.value(0).toInt();
+        return count > 0; // Si count > 0, l'identifiant existe
+    }
+
+    // Gestion de l'erreur
+    return false;
+}
+
+
+
+
+
+
+
+
+
+bool client::modifer(QString CIN, QString nom,QString prenom,QString adresse,QString adresse_mail,QString num_tel)
+{ QSqlQuery query;
+   // QString cin_string=QString::number(CIN);
+  //  QString tel_string=QString::number(num_tel);
+
+
+
+    query.prepare("UPDATE CLIENT SET CIN= :CIN,nom = :nom, prenom = :prenom,adresse = :adresse,adresse_mail = :adresse_mail,num_tel= :num_tel  WHERE CIN=:CIN");
+
+    query.bindValue(":CIN", CIN);
+    query.bindValue(":nom", nom);
+    query.bindValue(":prenom", prenom);
+    query.bindValue(":adresse", adresse);
+    query.bindValue(":adresse_mail", adresse_mail);
+    query.bindValue(":num_tel", num_tel);
+    return query.exec();
+}
+
+/*
+    QSqlQueryModel * client::rech(QString CIN)
+     {
+         QSqlQuery query;
+        // QString cin_string=QString::number(CIN);
+
+         query.prepare("select * from Client where CIN=:CIN");
+         query.bindValue(":CIN",CIN);
+         query.exec();
+         QSqlQueryModel *model= new QSqlQueryModel;
+         model->setQuery(query);
+
+
+        return model;
+}
+
+*/
