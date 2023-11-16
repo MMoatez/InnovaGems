@@ -5,6 +5,7 @@
 #include <QString>
 #include <QSqlQuery>
 #include <QSqlQueryModel>
+#include <QDate>
 
 using namespace std;
 /*
@@ -41,15 +42,24 @@ public:
   void setadresse_mail(QString);
   void setnum_tel(QString);
   void setdate_inscrit(QString);
+
+
   bool ajouter();
   QSqlQueryModel* afficher();
   bool supprimer(QString);
-
-  //QSqlQueryModel* rech(QString);
-
-  bool rech(QString);
   bool modifer(QString,QString,QString,QString,QString,QString);
+  bool rech(QString);
 
+QString cherche(QString CIN);
+bool fidele(const QString &DATE_INSCRIT);
+
+
+  QSqlQueryModel* recherche(QString);
+  QSqlQueryModel * tri();
+
+
+  QSqlQueryModel * trierClientParNom();
+  QSqlQueryModel * trierClientParAdresse();
 
 private:
   QString CIN;

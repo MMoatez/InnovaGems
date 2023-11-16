@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1142</width>
-    <height>604</height>
+    <height>628</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -20,14 +20,36 @@
    <widget class="QTabWidget" name="tabWidget">
     <property name="geometry">
      <rect>
-      <x>110</x>
-      <y>50</y>
-      <width>921</width>
-      <height>461</height>
+      <x>20</x>
+      <y>20</y>
+      <width>1101</width>
+      <height>541</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true">QTabWidget::pane {
+    border: 1px solid rgb(180, 180, 180); /* Bordure claire */
+    background: rgb(200, 200, 200); /* Fond clair */
+}
+
+QTabBar::tab {
+    border-radius: 3px;
+    background: rgb(150, 170, 190); /* Gris clair */
+    color: white;
+}
+
+QTabBar::tab:hover {
+    background: rgb(100, 120, 140); /* Gris clair au survol */
+}
+
+QTabBar::tab:selected {
+    background: rgb(169, 169, 169); /* Orange pour l'onglet sélectionné */
+    color: black; /* Couleur du texte pour l'onglet sélectionné */
+}
+</string>
+    </property>
     <property name="currentIndex">
-     <number>2</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="tab">
      <attribute name="title">
@@ -38,21 +60,24 @@
        <rect>
         <x>10</x>
         <y>10</y>
-        <width>881</width>
-        <height>411</height>
+        <width>1061</width>
+        <height>461</height>
        </rect>
       </property>
       <property name="title">
-       <string>Ajout</string>
+       <string>Gestion Des Clients</string>
       </property>
       <widget class="QLabel" name="label">
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>50</y>
+         <y>60</y>
          <width>56</width>
          <height>16</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
        </property>
        <property name="text">
         <string>CIN:</string>
@@ -62,7 +87,7 @@
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>130</y>
+         <y>140</y>
          <width>56</width>
          <height>16</height>
         </rect>
@@ -75,7 +100,7 @@
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>90</y>
+         <y>100</y>
          <width>56</width>
          <height>16</height>
         </rect>
@@ -88,7 +113,7 @@
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>170</y>
+         <y>180</y>
          <width>56</width>
          <height>16</height>
         </rect>
@@ -101,7 +126,7 @@
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>210</y>
+         <y>220</y>
          <width>81</width>
          <height>16</height>
         </rect>
@@ -114,7 +139,7 @@
        <property name="geometry">
         <rect>
          <x>40</x>
-         <y>250</y>
+         <y>260</y>
          <width>121</width>
          <height>16</height>
         </rect>
@@ -126,71 +151,199 @@
       <widget class="QLineEdit" name="le_cin">
        <property name="geometry">
         <rect>
-         <x>90</x>
-         <y>50</y>
+         <x>160</x>
+         <y>60</y>
          <width>113</width>
          <height>22</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
        </property>
       </widget>
       <widget class="QLineEdit" name="le_nom">
        <property name="geometry">
         <rect>
-         <x>90</x>
-         <y>90</y>
+         <x>160</x>
+         <y>100</y>
          <width>113</width>
          <height>22</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
        </property>
       </widget>
       <widget class="QLineEdit" name="le_prenom">
        <property name="geometry">
         <rect>
-         <x>110</x>
-         <y>130</y>
+         <x>160</x>
+         <y>140</y>
          <width>113</width>
          <height>22</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
        </property>
       </widget>
       <widget class="QLineEdit" name="le_adresse">
        <property name="geometry">
         <rect>
-         <x>110</x>
-         <y>170</y>
+         <x>160</x>
+         <y>180</y>
          <width>113</width>
          <height>22</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
        </property>
       </widget>
       <widget class="QLineEdit" name="le_adresse_mail">
        <property name="geometry">
         <rect>
-         <x>130</x>
-         <y>210</y>
+         <x>160</x>
+         <y>220</y>
          <width>113</width>
          <height>22</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
        </property>
       </widget>
       <widget class="QLineEdit" name="le_num_tel">
        <property name="geometry">
         <rect>
          <x>160</x>
-         <y>250</y>
+         <y>260</y>
          <width>113</width>
          <height>22</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
        </property>
       </widget>
       <widget class="QPushButton" name="pb_ajouter">
        <property name="geometry">
         <rect>
-         <x>280</x>
-         <y>120</y>
+         <x>300</x>
+         <y>140</y>
          <width>93</width>
          <height>28</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">
+
+
+
+QPushButton {
+    border-radius: 3px;
+    background: rgb(83, 104, 120); /* Gris de Payne */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(32, 56, 100); /* Rouge au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(128, 0, 0); /* Rouge foncé lorsqu'il est pressé */
+}
+</string>
        </property>
        <property name="text">
         <string>Ajouter</string>
@@ -199,11 +352,31 @@
       <widget class="QPushButton" name="pb_modifier">
        <property name="geometry">
         <rect>
-         <x>280</x>
+         <x>300</x>
          <y>200</y>
          <width>93</width>
          <height>28</height>
         </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">
+
+
+
+QPushButton {
+    border-radius: 3px;
+    background: rgb(83, 104, 120); /* Gris de Payne */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(32, 56, 100); /* Rouge au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(128, 0, 0); /* Rouge foncé lorsqu'il est pressé */
+}
+</string>
        </property>
        <property name="text">
         <string>Modifier</string>
@@ -212,14 +385,265 @@
       <widget class="QTableView" name="tab_client_3">
        <property name="geometry">
         <rect>
-         <x>430</x>
+         <x>700</x>
          <y>40</y>
-         <width>411</width>
-         <height>321</height>
+         <width>351</width>
+         <height>331</height>
         </rect>
        </property>
       </widget>
+      <widget class="QPushButton" name="PDF">
+       <property name="geometry">
+        <rect>
+         <x>180</x>
+         <y>320</y>
+         <width>93</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">
+
+
+
+QPushButton {
+    border-radius: 3px;
+    background: rgb(83, 104, 120); /* Gris de Payne */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(32, 56, 100); /* Rouge au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(128, 0, 0); /* Rouge foncé lorsqu'il est pressé */
+}
+</string>
+       </property>
+       <property name="text">
+        <string>PDF</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="qrcode">
+       <property name="geometry">
+        <rect>
+         <x>300</x>
+         <y>320</y>
+         <width>93</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">
+
+
+
+QPushButton {
+    border-radius: 3px;
+    background: rgb(83, 104, 120); /* Gris de Payne */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(32, 56, 100); /* Rouge au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(128, 0, 0); /* Rouge foncé lorsqu'il est pressé */
+}
+</string>
+       </property>
+       <property name="text">
+        <string>QR code</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="qr_code">
+       <property name="geometry">
+        <rect>
+         <x>420</x>
+         <y>50</y>
+         <width>261</width>
+         <height>311</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="stat">
+       <property name="geometry">
+        <rect>
+         <x>300</x>
+         <y>260</y>
+         <width>93</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">
+
+
+
+QPushButton {
+    border-radius: 3px;
+    background: rgb(83, 104, 120); /* Gris de Payne */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(32, 56, 100); /* Rouge au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(128, 0, 0); /* Rouge foncé lorsqu'il est pressé */
+}
+</string>
+       </property>
+       <property name="text">
+        <string>Stat</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="comboBox">
+       <property name="geometry">
+        <rect>
+         <x>40</x>
+         <y>320</y>
+         <width>119</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QComboBox {
+    border: 1px solid rgb(57, 87, 164); /* Bordure */
+    border-radius: 3px;
+    padding: 1px 18px 1px 3px; /* Ajustez les marges selon vos besoins */
+    min-width: 6em;
+    background: rgb(57, 87, 164); /* Fond du combo box */
+    color: white;
+}
+
+QComboBox:hover {
+    background: rgb(32, 56, 100); /* Fond du combo box au survol */
+}
+
+QComboBox:pressed {
+    background: rgb(20, 40, 80); /* Fond du combo box lorsqu'il est pressé */
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 15px; /* Largeur de la flèche déroulante */
+    border-left-width: 1px;
+    border-left-color: darkgray; /* Couleur de la bordure à gauche de la flèche */
+    border-left-style: solid;
+    border-top-right-radius: 3px; /* Ajustez le rayon selon vos besoins */
+    border-bottom-right-radius: 3px;
+}
+
+QComboBox::down-arrow {
+    image: url(down_arrow.png); /* Ajoutez le chemin de votre propre image flèche vers le bas */
+}
+</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>Trier</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Tri par CIN</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Tri par Nom</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Tri par Adresse</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QPushButton" name="pushButton_3">
+       <property name="geometry">
+        <rect>
+         <x>700</x>
+         <y>400</y>
+         <width>111</width>
+         <height>41</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton{
+border-radius: 3px;
+background:rgb(74, 150, 111);
+color: white;
+}
+QPushButton:hover{
+background: rgb(66, 200, 98)
+}
+QPushButton:pressed{
+background: rgb(0, 126, 92)
+}</string>
+       </property>
+       <property name="text">
+        <string>Fidelite</string>
+       </property>
+      </widget>
+      <widget class="QLineEdit" name="chercher_">
+       <property name="geometry">
+        <rect>
+         <x>830</x>
+         <y>410</y>
+         <width>151</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
+       </property>
+      </widget>
      </widget>
+     <widget class="QLabel" name="label_7">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>-5</y>
+        <width>1091</width>
+        <height>501</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap>C:/Users/Moatez/Downloads/15517801_5630974.jpg</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <zorder>label_7</zorder>
+     <zorder>groupBox</zorder>
     </widget>
     <widget class="QWidget" name="tab_2">
      <attribute name="title">
@@ -228,13 +652,34 @@
      <widget class="QTableView" name="tab_client">
       <property name="geometry">
        <rect>
-        <x>10</x>
-        <y>20</y>
+        <x>80</x>
+        <y>50</y>
         <width>911</width>
         <height>401</height>
        </rect>
       </property>
      </widget>
+     <widget class="QLabel" name="label_9">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>-5</y>
+        <width>1101</width>
+        <height>531</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap>C:/Users/Moatez/Downloads/15517801_5630974.jpg</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <zorder>label_9</zorder>
+     <zorder>tab_client</zorder>
     </widget>
     <widget class="QWidget" name="tab_3">
      <attribute name="title">
@@ -244,7 +689,7 @@
       <property name="geometry">
        <rect>
         <x>20</x>
-        <y>20</y>
+        <y>60</y>
         <width>56</width>
         <height>16</height>
        </rect>
@@ -257,20 +702,54 @@
       <property name="geometry">
        <rect>
         <x>70</x>
-        <y>20</y>
+        <y>60</y>
         <width>113</width>
         <height>22</height>
        </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLineEdit {
+    border: 1px solid rgb(192, 192, 192); /* Bordure grise claire */
+    border-radius: 3px;
+    padding: 2px; /* Ajustez les marges selon vos besoins */
+    background: rgb(230, 230, 230); /* Fond du QLineEdit gris clair */
+    color: black; /* Couleur du texte */
+}
+
+QLineEdit:hover {
+    background: rgb(200, 200, 200); /* Fond du QLineEdit gris clair au survol */
+}
+
+QLineEdit:pressed {
+    background: rgb(180, 180, 180); /* Fond du QLineEdit gris clair lorsqu'il est pressé */
+}
+</string>
       </property>
      </widget>
      <widget class="QPushButton" name="pb_supprimer">
       <property name="geometry">
        <rect>
         <x>40</x>
-        <y>80</y>
+        <y>120</y>
         <width>93</width>
         <height>28</height>
        </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    border-radius: 3px;
+    background: rgb(83, 104, 120); /* Gris de Payne */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(255, 0, 0); /* Rouge au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(128, 0, 0); /* Rouge foncé lorsqu'il est pressé */
+}
+</string>
       </property>
       <property name="text">
        <string>Supprimer</string>
@@ -279,13 +758,67 @@
      <widget class="QTableView" name="tab_client_2">
       <property name="geometry">
        <rect>
-        <x>160</x>
-        <y>90</y>
-        <width>681</width>
-        <height>311</height>
+        <x>200</x>
+        <y>110</y>
+        <width>791</width>
+        <height>351</height>
        </rect>
       </property>
      </widget>
+     <widget class="QPushButton" name="recherche">
+      <property name="geometry">
+       <rect>
+        <x>240</x>
+        <y>50</y>
+        <width>93</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    border-radius: 3px;
+    background: rgb(47, 79, 79); /* Ardoise */
+    color: white;
+}
+
+QPushButton:hover {
+    background: rgb(245, 163, 62); /* Orange au survol */
+}
+
+QPushButton:pressed {
+    background: rgb(255, 140, 0); /* Orange foncé lorsqu'il est pressé */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>Recherche</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_10">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>-5</y>
+        <width>1101</width>
+        <height>521</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap>C:/Users/Moatez/Downloads/15517801_5630974.jpg</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <zorder>label_10</zorder>
+     <zorder>label_8</zorder>
+     <zorder>le_id_supp</zorder>
+     <zorder>pb_supprimer</zorder>
+     <zorder>tab_client_2</zorder>
+     <zorder>recherche</zorder>
     </widget>
    </widget>
   </widget>

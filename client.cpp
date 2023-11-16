@@ -54,12 +54,9 @@ void client::setdate_inscrit(QString date_inscrit){this->date_inscrit=date_inscr
 
 bool client::ajouter()
 {
-    //bool test=true;
+
 
     QSqlQuery query;
-
-//    client c(CIN,nom,prenom,adresse,adresse_mail,num_tel,date_inscrit);
-
 
           query.prepare("INSERT INTO CLIENT (CIN,nom,prenom,adresse,adresse_mail,num_tel) "
                         "VALUES (:CIN,:nom,:prenom,:adresse,:adresse_mail,:num_tel)");
@@ -116,27 +113,6 @@ QSqlQueryModel* client::afficher()
 
 bool client::rech(QString CIN)
 {
-/*
-       QSqlQuery c("select * from CLIENT where  CIN =:CIN" );
-          QSqlRecord rec = c.record();
-
-          qDebug() << "Number of columns: " << rec.count();
-
-          int nameCol = rec.indexOf("CIN"); // index of the field "name"
-          while (c.next())
-          {
-
-              qDebug() << c.value(nameCol).toString();
-              QString a= c.value(nameCol).toString();
-              if(a!="")
-              {
-
-                    return true;
-
-    }
-    }
-            return false;
-            */
 
     QSqlQuery query;
     query.prepare("SELECT * FROM CLIENT WHERE CIN = :CIN");
@@ -144,10 +120,9 @@ bool client::rech(QString CIN)
 
     if (query.exec() && query.next()) {
         int count = query.value(0).toInt();
-        return count > 0; // Si count > 0, l'identifiant existe
+        return count > 0; // Si count > 0, cin existe
     }
 
-    // Gestion de l'erreur
     return false;
 }
 
@@ -177,11 +152,14 @@ bool client::modifer(QString CIN, QString nom,QString prenom,QString adresse,QSt
     return query.exec();
 }
 
-/*
-    QSqlQueryModel * client::rech(QString CIN)
+
+
+
+
+QSqlQueryModel * client::recherche(QString CIN)
      {
          QSqlQuery query;
-        // QString cin_string=QString::number(CIN);
+      //   QString cin_string=QString::number(CIN);
 
          query.prepare("select * from Client where CIN=:CIN");
          query.bindValue(":CIN",CIN);
@@ -193,4 +171,83 @@ bool client::modifer(QString CIN, QString nom,QString prenom,QString adresse,QSt
         return model;
 }
 
-*/
+
+QSqlQueryModel *client::tri()
+{
+              QSqlQuery * q = new  QSqlQuery ();
+                     QSqlQueryModel * model = new  QSqlQueryModel ();
+                     q->prepare("SELECT * FROM client order by CIN ");
+                     q->exec();
+                     model->setQuery(*q);
+                     return model;
+}
+
+
+QSqlQueryModel *client::trierClientParNom()
+{
+
+    QSqlQuery * q = new  QSqlQuery ();
+           QSqlQueryModel * model = new  QSqlQueryModel ();
+           q->prepare("SELECT * FROM client order by nom ASC");
+           q->exec();
+           model->setQuery(*q);
+           return model;
+}
+
+
+QSqlQueryModel * client::trierClientParAdresse()
+{
+
+    QSqlQuery * q = new  QSqlQuery ();
+           QSqlQueryModel * model = new  QSqlQueryModel ();
+           q->prepare("SELECT * FROM client order by adresse ASC");
+           q->exec();
+           model->setQuery(*q);
+           return model;
+}
+
+QString client::cherche(QString CIN)
+{
+    QSqlQuery *query = new QSqlQuery;
+    query->prepare("select * from Client where CIN like '%" + CIN + "%';");
+    query->exec();
+
+    // Assuming you are interested in the first result, adjust as needed
+    if (query->next()) {
+        QString foundcin = query->value("CIN").toString();
+        return foundcin;
+    }
+
+    // Return an empty string if no match is found
+    return QString();}
+
+bool client::fidele(const QString &DATE_INSCRIT)
+{
+      // ines
+    QDate currentDate = QDate::currentDate();
+    QDate dateinscrit = QDate::fromString(DATE_INSCRIT, "dd");
+ //   QDate dateinscrit = QDate::fromString(DATE_INSCRIT, "yyyy-MM-dd");
+
+    qDebug() << "aaaa: " << dateinscrit;
+    qDebug() << "DATE_INSCRIT (après conversion en QDate) : " << dateinscrit.toString("yyyy-MM-dd");
+
+
+    // Vérifiez si la conversion de la chaîne en QDate est réussie et si la différence en jours est supérieure ou égale à 5 jours
+    return ( dateinscrit.isValid() ) && ( currentDate.daysTo(dateinscrit) < 5 );// <5
+
+
+
+ /*   QDate currentDate = QDate::currentDate();
+       QDate dateinscrit = QDate::fromString(DATE_INSCRIT, "yyyy-MM-dd");
+
+       qDebug() << "Current Date:" << currentDate.toString("yyyy-MM-dd");
+       qDebug() << "Date Inscrit:" << dateinscrit.toString("yyyy-MM-dd");
+
+       int difference = currentDate.daysTo(dateinscrit);
+       qDebug() << "Difference in days:" << difference;
+
+       if (difference>=5)
+           return true;
+       else
+           return false;*/
+}

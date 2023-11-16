@@ -4,7 +4,7 @@
 #
 #-------------------------------------------------
 
-QT       += core gui sql
+QT       += core gui sql charts
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -28,11 +28,13 @@ SOURCES += \
     client.cpp \
         main.cpp \
         mainwindow.cpp \
+        qrcode.cpp \
     connection.cpp
 
 HEADERS += \
     client.h \
         mainwindow.h \
+    qrcode.h \
     connection.h
 
 FORMS += \
