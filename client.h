@@ -25,7 +25,7 @@ class client
 
 public:
   client();
-  client(QString,QString,QString,QString,QString,QString,QString);
+  client(QString,QString,QString,QString,QString,QString,QString,QString);
   QString getcin();
   QString getnom();
   QString getprenom();
@@ -33,6 +33,7 @@ public:
   QString getadresse_mail();
   QString getnum_tel();
   QString getdate_inscrit();
+  QString getage();
 
 
   void setcin(QString);
@@ -42,12 +43,13 @@ public:
   void setadresse_mail(QString);
   void setnum_tel(QString);
   void setdate_inscrit(QString);
+  void setage(QString);
 
 
   bool ajouter();
   QSqlQueryModel* afficher();
   bool supprimer(QString);
-  bool modifer(QString,QString,QString,QString,QString,QString);
+  bool modifer(QString,QString,QString,QString,QString,QString,QString);
   bool rech(QString);
 
 QString cherche(QString CIN);
@@ -63,10 +65,13 @@ bool fidele(const QString &DATE_INSCRIT);
 
 private:
   QString CIN;
-  QString nom,prenom,adresse,adresse_mail;
+  QString nom,prenom,adresse,adresse_mail,age;
   QString num_tel;
 
   QString date_inscrit;
+
+
+
 
 
 

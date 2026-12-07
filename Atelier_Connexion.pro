@@ -4,10 +4,13 @@
 #
 #-------------------------------------------------
 
-QT       += core gui sql charts
+QT       += core gui sql charts printsupport widgets axcontainer serialport
+QT       += sql network multimedia multimediawidgets charts printsupport widgets axcontainer serialport
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
-
+LIBS+= -LC:/testingSSL/OpenSSL-Win32
+LIBS+= -LC:/testingSSL/OpenSSL-Win32/bin
+LIBS+= -lssl32
 TARGET = Atelier_Connexion
 TEMPLATE = app
 
@@ -25,20 +28,42 @@ DEFINES += QT_DEPRECATED_WARNINGS
 CONFIG += c++11
 
 SOURCES += \
-    client.cpp \
+         arduino.cpp \
+    atelier.cpp \
+        client.cpp \
+    employe.cpp \
+    entrepot.cpp \
+    fournisseurs.cpp \
+        incendie.cpp \
         main.cpp \
         mainwindow.cpp \
+    password.cpp \
         qrcode.cpp \
-    connection.cpp
+        connection.cpp \
+    smtp.cpp \
+    verification.cpp
 
 HEADERS += \
+    arduino.h \
+    atelier.h \
     client.h \
-        mainwindow.h \
+    employe.h \
+    entrepot.h \
+    fournisseurs.h \
+    mainwindow.h \
+    password.h \
     qrcode.h \
-    connection.h
+    incendie.h \
+    connection.h \
+    smtp.h \
+    verification.h
 
 FORMS += \
-        mainwindow.ui
+    mainwindow.ui \
+    incendie.ui \
+    password.ui \
+    verification.ui
+
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

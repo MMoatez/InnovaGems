@@ -16,12 +16,13 @@ client::client()
     adresse_mail="";
     num_tel="";
     date_inscrit="";
+    age="";
 
 
 }
 
 
-client::client(QString CIN,QString nom,QString prenom,QString adresse,QString adresse_mail,QString num_tel,QString date_inscrit)
+client::client(QString CIN,QString nom,QString prenom,QString adresse,QString adresse_mail,QString num_tel,QString date_inscrit,QString age)
 {
     this->CIN=CIN;
     this->nom=nom;
@@ -30,6 +31,7 @@ client::client(QString CIN,QString nom,QString prenom,QString adresse,QString ad
     this->adresse_mail=adresse_mail;
     this->num_tel=num_tel;
     this->date_inscrit=date_inscrit;
+    this->age=age;
 
 }
 
@@ -41,7 +43,7 @@ QString client::getadresse(){return adresse;}
 QString client::getadresse_mail(){return adresse_mail;};
 QString client::getnum_tel(){return num_tel;}
 QString client::getdate_inscrit(){return  date_inscrit;}
-
+QString client::getage(){return  age;}
 
 void client::setcin(QString CIN){this->CIN=CIN;}
 void client::setnom(QString nom){this->nom=nom;}
@@ -50,7 +52,7 @@ void client::setadresse(QString adresse){this->adresse=adresse;}
 void client::setadresse_mail(QString adresse_mail){this->adresse_mail=adresse_mail;}
 void client::setnum_tel(QString num_tel){this->num_tel=num_tel;}
 void client::setdate_inscrit(QString date_inscrit){this->date_inscrit=date_inscrit;}
-
+void client::setage(QString age){this->age=age;}
 
 bool client::ajouter()
 {
@@ -58,8 +60,8 @@ bool client::ajouter()
 
     QSqlQuery query;
 
-          query.prepare("INSERT INTO CLIENT (CIN,nom,prenom,adresse,adresse_mail,num_tel) "
-                        "VALUES (:CIN,:nom,:prenom,:adresse,:adresse_mail,:num_tel)");
+          query.prepare("INSERT INTO CLIENT (CIN,nom,prenom,adresse,adresse_mail,num_tel,age) "
+                        "VALUES (:CIN,:nom,:prenom,:adresse,:adresse_mail,:num_tel,:age)");
 
          query.bindValue(":CIN",CIN);
           query.bindValue(":nom",nom);
@@ -68,6 +70,7 @@ bool client::ajouter()
           query.bindValue(":adresse_mail",adresse_mail);
 
           query.bindValue(":num_tel", num_tel);
+          query.bindValue(":age", age);
          // query.bindValue(":date_inscrit", date_inscrit);
 
 
@@ -103,7 +106,8 @@ QSqlQueryModel* client::afficher()
     model->setHeaderData(4, Qt::Horizontal, QObject::tr("ADRESSE_MAIL"));
     model->setHeaderData(5, Qt::Horizontal, QObject::tr("NUM_TEL"));
     model->setHeaderData(6, Qt::Horizontal, QObject::tr("DATE_INSCRIT"));
-   model->setHeaderData(7, Qt::Horizontal, QObject::tr("ID_EMPLOYER"));
+    model->setHeaderData(7, Qt::Horizontal, QObject::tr("ID_EMPLOYER"));
+    model->setHeaderData(8, Qt::Horizontal, QObject::tr("AGE"));
 
 
 
@@ -134,14 +138,14 @@ bool client::rech(QString CIN)
 
 
 
-bool client::modifer(QString CIN, QString nom,QString prenom,QString adresse,QString adresse_mail,QString num_tel)
+bool client::modifer(QString CIN, QString nom,QString prenom,QString adresse,QString adresse_mail,QString num_tel, QString age)
 { QSqlQuery query;
    // QString cin_string=QString::number(CIN);
   //  QString tel_string=QString::number(num_tel);
 
 
 
-    query.prepare("UPDATE CLIENT SET CIN= :CIN,nom = :nom, prenom = :prenom,adresse = :adresse,adresse_mail = :adresse_mail,num_tel= :num_tel  WHERE CIN=:CIN");
+    query.prepare("UPDATE CLIENT SET CIN= :CIN,nom = :nom, prenom = :prenom,adresse = :adresse,adresse_mail = :adresse_mail,num_tel= :num_tel,age= :age  WHERE CIN=:CIN");
 
     query.bindValue(":CIN", CIN);
     query.bindValue(":nom", nom);
@@ -149,6 +153,7 @@ bool client::modifer(QString CIN, QString nom,QString prenom,QString adresse,QSt
     query.bindValue(":adresse", adresse);
     query.bindValue(":adresse_mail", adresse_mail);
     query.bindValue(":num_tel", num_tel);
+    query.bindValue(":age", age);
     return query.exec();
 }
 
@@ -223,7 +228,7 @@ QString client::cherche(QString CIN)
 
 bool client::fidele(const QString &DATE_INSCRIT)
 {
-      // ines
+
     QDate currentDate = QDate::currentDate();
     QDate dateinscrit = QDate::fromString(DATE_INSCRIT, "dd");
  //   QDate dateinscrit = QDate::fromString(DATE_INSCRIT, "yyyy-MM-dd");
@@ -251,3 +256,6 @@ bool client::fidele(const QString &DATE_INSCRIT)
        else
            return false;*/
 }
+
+
+
